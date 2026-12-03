@@ -222,6 +222,22 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);margin-top:clamp(72p
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
+/* full cost accounting */
+.fca .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(36px,5vw,72px);align-items:center}
+.fca figure{margin:0}
+.fca figure img{width:100%;height:auto;display:block;border-radius:var(--r);box-shadow:0 24px 60px -24px rgba(13,20,36,.35)}
+.fca figcaption{font-size:12.5px;color:var(--muted);margin-top:10px}
+.fca .big{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:6px 0 4px}
+.fca .big .num{font-size:clamp(44px,5.4vw,64px);font-weight:800;letter-spacing:-.04em;color:var(--clay);line-height:1}
+.fca .big span{font-size:16px;color:var(--ink-2);font-weight:600}
+.fca .lede{margin-top:14px}
+.fca cite{font-style:normal;font-size:12.5px;color:var(--muted)}
+.fca cite a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.fca ul{list-style:none;margin-top:26px;display:grid;gap:14px;padding:22px 24px;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+.fca li{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:15.5px;color:var(--ink-2)}
+.fca li b{color:var(--ink)}
+.fca li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--blue);margin:8px 0 0 6px}
+
 /* responsive */
 @media (max-width:1020px){
   .stats{grid-template-columns:repeat(2,1fr)}
@@ -231,7 +247,7 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);margin-top:clamp(72p
   .foot{grid-template-columns:1fr 1fr}
 }
 @media (max-width:820px){
-  .hero .wrap,.ai .wrap,.founder .wrap{grid-template-columns:1fr}
+  .hero .wrap,.ai .wrap,.founder .wrap,.fca .wrap{grid-template-columns:1fr}
   .aud,.road{grid-template-columns:1fr}
 }
 @media (max-width:560px){
@@ -348,6 +364,28 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);margin-top:clamp(72p
       </div>
     </div>
     <p class="punch rv">Carbon credits cover a sliver of this, and they are slow, expensive and closed to the <span>84% of the world's 570 million farms</span> that are smallholdings. BaseX prices everything else.</p>
+  </div>
+</section>
+
+<!-- FULL COST ACCOUNTING -->
+<section class="soft fca" id="full-cost">
+  <div class="wrap">
+    <figure class="rv">
+      <img src="images/full-cost-accounting.webp" width="1254" height="1254" loading="lazy" alt="Poster titled Full Cost Accounting. Left, the old system: illness, depression, high bills, high consumption, and GDP goes up. Right, the new system: happy, healthy, life gets better, and GDP stagnant.">
+      <figcaption>Poster: <a href="https://planetarycouncil.org/">Planetary Council</a>, Ministry of Influencing Public Opinion</figcaption>
+    </figure>
+    <div>
+      <div class="eyebrow rv">Full cost accounting</div>
+      <h2 class="rv">GDP counts the pills.<br>Not the people.</h2>
+      <div class="big rv"><div class="num">860,000</div><span>Americans dead from opioid overdoses, 1999&ndash;2024</span></div>
+      <p class="rv"><cite>About 1 in 400 people living in the US today. Source: <a href="https://www.cdc.gov/overdose-prevention/about/understanding-the-opioid-overdose-epidemic.html">CDC</a> (806,000 to 2023) + <a href="https://www.cdc.gov/nchs/pressroom/releases/20250514.html">CDC provisional 2024</a> (54,743).</cite></p>
+      <p class="lede rv">And deaths are only the part that gets counted. Behind them are people who lost their jobs, their homes and their purpose, families left desperate, and rising crime. Every prescription, hospital bill and prison bed was booked as growth. Full cost accounting puts the harm on the same ledger as the gain, so the problem becomes as obvious as it is urgent.</p>
+      <ul class="rv">
+        <li><span><b>We don't claim to know for sure.</b> We publish all the data openly, publicly and verifiably, and anyone can challenge it.</span></li>
+        <li><span><b>We strive for truth, accuracy and justice.</b> We won't always be perfect, and every number stays open to scrutiny.</span></li>
+        <li><span><b>Honest mistakes are celebrated.</b> We learn from them in public. Fraud is a very interesting case, and we will definitely not like it.</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
