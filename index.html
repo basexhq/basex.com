@@ -238,6 +238,27 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);margin-top:clamp(72p
 .fca li b{color:var(--ink)}
 .fca li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--blue);margin:8px 0 0 6px}
 
+/* xprize idea */
+.xp{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.xp::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 420px at 0% 0%,rgba(20,48,255,.40),transparent 60%),radial-gradient(600px 400px at 100% 100%,rgba(180,83,9,.20),transparent 60%)}
+.xp .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(36px,5vw,72px);align-items:center}
+.xp .eyebrow{color:#8FA0FF}
+.xp h2{color:#fff}
+.xp p{color:#C4CAE0}
+.xp p b{color:#fff}
+.xp .lede{color:#C4CAE0;margin-bottom:16px}
+.xp ul{list-style:none;margin:24px 0 28px;display:grid;gap:12px}
+.xp li{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:15.5px;color:#C4CAE0}
+.xp li b{color:#fff}
+.xp li::before{content:"";width:9px;height:9px;border-radius:50%;background:#8FA0FF;margin:8px 0 0 6px}
+.xp a:not(.btn){color:#fff;text-decoration:underline;text-underline-offset:2px}
+.xp .acts{display:flex;flex-wrap:wrap;gap:12px}
+.xp .note{font-size:12.5px;color:#8C95B3;margin-top:18px}
+.xp figure{margin:0}
+.xp figure img{width:100%;height:auto;display:block;border-radius:var(--r);box-shadow:0 30px 70px -20px rgba(0,0,0,.6)}
+.xp figcaption{font-size:12.5px;color:#8C95B3;margin-top:10px}
+.xp figcaption a{color:#C4CAE0}
+
 /* responsive */
 @media (max-width:1020px){
   .stats{grid-template-columns:repeat(2,1fr)}
@@ -247,7 +268,7 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);margin-top:clamp(72p
   .foot{grid-template-columns:1fr 1fr}
 }
 @media (max-width:820px){
-  .hero .wrap,.ai .wrap,.founder .wrap,.fca .wrap{grid-template-columns:1fr}
+  .hero .wrap,.ai .wrap,.founder .wrap,.fca .wrap,.xp .wrap{grid-template-columns:1fr}
   .aud,.road{grid-template-columns:1fr}
 }
 @media (max-width:560px){
@@ -471,6 +492,32 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);margin-top:clamp(72p
         </g>
       </svg>
     </div>
+  </div>
+</section>
+
+<!-- XPRIZE IDEA -->
+<section class="xp" id="xprize">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow rv">Suggested XPRIZE idea</div>
+      <h2 class="rv">Measure the value downstream.</h2>
+      <p class="lede rv">Moonshots rarely start profitable. A breakthrough in a lab becomes value only through economies of scale and ecosystem adoption: factories, cities, families. That value lands years later and far from the inventor, so today it is barely counted, and rarely rewarded.</p>
+      <p class="rv">XPRIZE shows what a prize can unlock. The <a href="https://www.xprize.org/prizes/elonmusk">$100M Carbon Removal XPRIZE</a>, funded by the Musk Foundation, gave its $50M grand prize in 2025 to Mati Carbon for rock weathering on smallholder farms. The <a href="https://www.xprize.org/water">$119M Water Scarcity XPRIZE</a> is now in its semifinals. <b>We need to get better at measuring value</b>, and that deserves a prize of its own.</p>
+      <ul class="rv">
+        <li><span><b>Forecast it early.</b> Teams publish an estimate of downstream value before the scale-up happens.</span></li>
+        <li><span><b>Track it in the open.</b> Independent evaluators price it, anyone can challenge it, and outcomes are recorded as they arrive.</span></li>
+        <li><span><b>Reward accuracy.</b> The methods and evaluators whose numbers hold up over time win.</span></li>
+      </ul>
+      <div class="acts rv">
+        <a class="btn btn-primary" href="mailto:info@basex.com?subject=XPRIZE%3A%20measure%20the%20value%20downstream">Talk to us about it</a>
+        <a class="btn btn-outline-light" href="https://demo.basex.com/carbon-xprize.html">Our note to carbon removal pioneers</a>
+      </div>
+      <p class="note rv">A suggestion from BaseX and Planetary Council. Not affiliated with or endorsed by the XPRIZE Foundation.</p>
+    </div>
+    <figure class="rv">
+      <img src="images/xprize-measure-value-downstream.webp" width="1254" height="1254" loading="lazy" alt="Poster: Suggested XPRIZE idea. Measure the value downstream. A scientist's breakthrough flows through a factory and a growing city to families in a park, labelled breakthrough, scale plus adoption, downstream value. We need to get better at measuring value.">
+      <figcaption>Poster: idea supported by <a href="https://planetarycouncil.org/">Planetary Council</a>, Ministry of Exponential Technologies</figcaption>
+    </figure>
   </div>
 </section>
 
