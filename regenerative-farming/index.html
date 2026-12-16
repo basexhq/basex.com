@@ -82,16 +82,24 @@ sup a{color:var(--muted)}
 .hero{padding:clamp(48px,7vw,96px) 0 clamp(56px,7vw,88px);background:
   radial-gradient(900px 480px at 85% 10%,rgba(18,133,74,.08),transparent 65%),
   radial-gradient(700px 420px at 5% 90%,rgba(20,48,255,.06),transparent 65%)}
-.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(36px,5vw,72px);align-items:center}
-.hero .fig{max-width:460px;justify-self:end;width:100%}
+.hero .intro{max-width:860px}
+.hero .fig{max-width:1024px;margin:clamp(40px,5vw,64px) auto 0}
 .hero .thesis{font-size:clamp(19px,1.9vw,22px);font-weight:600;letter-spacing:-.01em;color:var(--ink);line-height:1.45;margin-bottom:16px}
 .hero .thesis span{color:var(--green)}
 .hero h1{font-size:clamp(40px,6vw,72px);font-weight:800;letter-spacing:-.04em;margin:18px 0 20px}
 .hero h1 span{color:var(--green)}
 .hero .cta-row{margin-top:30px}
 .infographic{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 1px 2px rgba(16,24,40,.04),0 24px 60px -24px rgba(16,24,40,.22);background:#fff}
-.infographic a{display:block}
+.infographic a{display:block;cursor:zoom-in}
 .fig-note{font-size:12.5px;color:var(--muted);margin-top:12px;text-align:center}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(6,11,58,.92);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;overscroll-behavior:contain;padding:clamp(56px,6vw,64px) clamp(8px,3vw,40px) clamp(12px,3vw,40px);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;cursor:zoom-out}
+.lb.open{opacity:1;visibility:visible}
+.lb img{width:min(100%,1280px);height:auto;margin:auto 0;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.lb button{position:fixed;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.lb button:hover{background:rgba(255,255,255,.26)}
+body.lb-on{overflow:hidden}
 
 /* mission */
 .mission{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,64px);align-items:start;margin-top:8px}
@@ -214,8 +222,7 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);margin-top:clamp(72p
   .foot{grid-template-columns:1fr 1fr}
 }
 @media (max-width:820px){
-  .hero .wrap,.mission,.ebf{grid-template-columns:1fr}
-  .hero .fig{justify-self:center}
+  .mission,.ebf{grid-template-columns:1fr}
   .sources ol{columns:1}
   /* the table becomes one card per benefit */
   table,thead,tbody,tr,td{display:block}
@@ -257,11 +264,10 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);margin-top:clamp(72p
 <!-- HERO -->
 <section class="hero">
   <div class="wrap">
-    <div>
+    <div class="intro">
       <div class="eyebrow">Regenerative farming</div>
       <h1>The value of <span>living soil,</span> measured.</h1>
       <p class="thesis">Reality is a complex adaptive system. Nobody gets it perfect, so we need everyone to do a <span>good enough</span> job. Everyone is team human. Measuring value across the ecosystem is essential, so market forces can adapt accordingly.</p>
-      <p class="lede">Regenerative farming is known for 16 benefits, from healthy soils to spiritual connection. We group them into 10 areas: the six of the Ecological Benefits Framework, plus health, prosperity, education, and the things hardest to quantify. Some already have a price, many are measured but unpriced, and a few have no mechanism at all. We put a number next to every one.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#measures">See the 10 areas ↓</a>
         <a class="btn btn-ghost" href="https://demo.basex.com/">Try the live demo</a>
@@ -269,9 +275,9 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);margin-top:clamp(72p
     </div>
     <div class="fig">
       <div class="infographic">
-        <a href="../images/regenerative-farming-16-benefits.webp"><img src="../images/regenerative-farming-16-benefits.webp" alt="Infographic: 16 benefits of regenerative farming. In the ground: healthy soils, erosion control, healthy water cycles, biodiversity recovery. On the farm: lower input costs, better livestock welfare, climate resilience, nutrient-dense food. In the community: physical and mental wellbeing, local jobs and income, education and skills, stronger communities. For the planet and the future: carbon sequestration, cleaner air, spiritual connection, thriving future generations." width="1024" height="1280"></a>
+        <a href="../images/regenerative-farming-16-benefits.webp" data-lightbox><img src="../images/regenerative-farming-16-benefits.webp" alt="Infographic: 16 benefits of regenerative farming. In the ground: healthy soils, erosion control, healthy water cycles, biodiversity recovery. On the farm: lower input costs, better livestock welfare, climate resilience, nutrient-dense food. In the community: physical and mental wellbeing, local jobs and income, education and skills, stronger communities. For the planet and the future: carbon sequestration, cleaner air, spiritual connection, thriving future generations." width="1024" height="1280"></a>
       </div>
-      <p class="fig-note">The 16 benefits, as the regenerative movement tells it. Tap to enlarge.</p>
+      <p class="fig-note">The 16 benefits, as the regenerative movement tells it. Click or tap to enlarge.</p>
     </div>
   </div>
 </section>
@@ -509,6 +515,23 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);margin-top:clamp(72p
     entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})
   },{rootMargin:'0px 0px -8% 0px'});
   els.forEach(function(e){io.observe(e)});
+})();
+/* lightbox: images open in place, never navigate away */
+(function(){
+  var lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Enlarged image');
+  lb.innerHTML='<button type="button" aria-label="Close">&times;</button><img alt="">';
+  document.body.appendChild(lb);
+  var big=lb.querySelector('img'),btn=lb.querySelector('button'),last=null;
+  function close(){lb.classList.remove('open');document.body.classList.remove('lb-on');if(last)last.focus()}
+  document.querySelectorAll('a[data-lightbox]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();last=a;var im=a.querySelector('img');
+      big.src=a.getAttribute('href');big.alt=im?im.alt:'';
+      lb.classList.add('open');document.body.classList.add('lb-on');btn.focus();
+    });
+  });
+  lb.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('open'))close()});
 })();
 </script>
 </body>
