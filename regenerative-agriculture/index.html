@@ -12,6 +12,9 @@
   if(id==='standards'||/^entry-[0-9]+$/.test(id)){
     location.replace('/regenerative-agriculture/carbon-methods/'+location.search+(id==='standards'?'':location.hash));
   }
+  if(id==='markets'||id==='offsets'){
+    location.replace('/regenerative-agriculture/carbon-markets/'+location.search+location.hash);
+  }
 })();
 </script>
 <link rel="icon" href="../favicon.ico">
@@ -252,22 +255,16 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);margin-top:clamp(72p
 #soil-carbon h3{font-size:21px;letter-spacing:-.025em}
 #soil-carbon p{margin:10px 0;color:var(--ink-2)}
 .soil-scale{max-width:830px}
-#soil-carbon+#measures{padding-top:12px}
+#measures,#why,#soil-carbon,#budget{scroll-margin-top:84px}
 @media(max-width:780px){.soil-intro,.soil-grid{grid-template-columns:1fr;gap:20px}#soil-art{max-width:410px;margin:auto}}
 #plan{background:white;padding:clamp(18px,4vw,42px);border:1px solid var(--line);border-radius:16px}
-#plan p,#markets p,#offsets p,#budget p{color:var(--ink-2);margin:12px 0}
+#plan p,#budget p{color:var(--ink-2);margin:12px 0}
 #inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(195px,100%),1fr));gap:18px;margin:24px 0}
-#inputs label,#marketbar{font-weight:600;font-size:15px}
-#inputs input,#marketbar select{font:inherit;color:var(--ink);padding:10px;border:1px solid var(--line-2);border-radius:7px;background:#fff}
-#inputs input{display:block;width:100%;margin-top:6px}
+#inputs label{font-weight:600;font-size:15px}
+#inputs input{font:inherit;color:var(--ink);padding:10px;border:1px solid var(--line-2);border-radius:7px;background:#fff;display:block;width:100%;margin-top:6px}
 #estimate{font-size:clamp(20px,3vw,29px);font-weight:700;color:var(--green);overflow-wrap:anywhere}
-#marketbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:20px 0}
-#venues article:not([hidden]){display:grid;grid-template-columns:1fr 1fr 2fr;gap:16px;border-top:1px solid var(--line);padding:16px 0}
-#venues span{color:var(--ink-2);font-size:15px}
-#venues a{font-weight:600}
-#markets .soil-grid,#offsets .soil-grid,#budget .soil-grid{line-height:1.6}
+#budget .soil-grid{line-height:1.6}
 .jump{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:20px;font-size:15px;font-weight:600}
-@media(max-width:720px){#venues article:not([hidden]){grid-template-columns:1fr;gap:4px}}
 </style>
 </head>
 <body>
@@ -276,10 +273,10 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);margin-top:clamp(72p
   <div class="wrap">
     <a href="/" aria-label="BaseX home"><img src="../images/basex-logo-640.png" alt="BaseX" width="92" height="30"></a>
     <nav class="nav-links" aria-label="Main">
-      <a href="#measures">16 measures</a>
-      <a href="#markets">Markets</a>
-      <a href="#offsets">Offsets</a>
+      <a href="#measures">16 benefits</a>
+      <a href="#soil-carbon">Soil carbon</a>
       <a href="/regenerative-agriculture/carbon-methods/">Methods</a>
+      <a href="/regenerative-agriculture/carbon-markets/">Marketplace</a>
       <a class="btn btn-primary" href="https://demo.basex.com/">Live demo</a>
     </nav>
   </div>
@@ -296,9 +293,9 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);margin-top:clamp(72p
       <p class="thesis">We all depend on food and a stable climate. Yet the price of a loaf of bread rarely tells us what growing the wheat cost the climate, or what the farmer did to protect the soil.</p>
       <p class="lede">Climate change is why we started. We want farmers everywhere to be able to show what’s improving and get paid for the benefits they create.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#measures">See the 16 measures ↓</a>
-        <a class="btn btn-ghost" href="#soil-carbon">Measure soil carbon</a>
-      </div><nav class="jump" aria-label="Quick links"><a href="/regenerative-agriculture/carbon-methods/">Carbon methods</a><a href="#budget">Cost calculator</a><a href="#markets">Carbon markets</a></nav>
+        <a class="btn btn-primary" href="#measures">See the 16 benefits ↓</a>
+        <a class="btn btn-ghost" href="#why">Why it matters</a>
+      </div><nav class="jump" aria-label="Quick links"><a href="/regenerative-agriculture/carbon-methods/">Carbon methods</a><a href="/regenerative-agriculture/carbon-markets/">Carbon marketplace</a></nav>
     </div>
     <div class="fig">
       <div class="infographic">
@@ -308,120 +305,6 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);margin-top:clamp(72p
     </div>
   </div>
 </section>
-
-<!-- MISSION -->
-<section class="soft" id="why">
-  <div class="wrap">
-    <div class="eyebrow rv">Why we're doing this</div>
-    <div class="mission">
-      <blockquote class="rv">We want everyone to do a better, <span>“good enough”</span> job of looking after the soil.</blockquote>
-      <div class="rv">
-        <p>A farmer deciding whether to keep a cover crop can learn a lot by comparing two strips of the same field after heavy rain. Where did water soak in? Where did soil wash away?</p>
-        <p>We want that kind of learning to be affordable everywhere. If only the wealthiest farms can afford to measure progress, we miss most of the people who could make a difference.</p>
-        <p>Match the evidence to the decision. A field comparison can guide next season’s planting. A claim that a farm stored a tonne of carbon needs measurements that can distinguish a real gain from natural variation.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="soil-carbon">
-  <div class="wrap">
-    <div class="soil-intro">
-      <div>
-        <div class="eyebrow">Soil carbon · Field guide</div>
-        <h2>What does 2% carbon mean?</h2>
-        <p class="lede">It means 100 grams of dry, fine soil contain 2 grams of organic carbon. To find out how much a hectare holds, we also need to know how much soil is there.</p>
-        <p class="lede">Take a stone-free hectare with a dry bulk density of 1.3 tonnes per cubic metre. The top 30 cm weighs 3,900 tonnes. At 2%, that’s <strong>78 tonnes of carbon</strong>. The same stock is about 286 tonnes of carbon dioxide, because each tonne of carbon is 44/12 tonnes of CO₂. That is what is in the soil today. One test cannot say how much the farm added.</p>
-      </div>
-      <svg id="soil-art" viewBox="0 0 540 300" role="img" aria-label="Farm landscape cut away to reveal roots and layers of soil"></svg>
-    </div>
-    <div class="soil-grid">
-      <article><h3>Sample the field</h3><p>Soil varies even across a single field. Map differences in slope, soil type and past management. Take representative cores across those areas and record locations, depths and dates.</p><a href="https://cer.gov.au/document/soil-sampling-pocket-guide-sampling-technicians">Sampling pocket guide</a></article>
-      <article><h3>Test the samples</h3><p>Ask the lab for organic carbon on a dry mass basis. Dry combustion measures carbon released by heating the sample. In chalky soils, account for inorganic carbon in carbonates.</p><a href="https://www.iso.org/standard/18782.html">ISO 10694 · Lab method</a></article>
-      <article><h3>Compare over time</h3><p>Measure bulk density and allow for stones. Repeat the survey on a consistent basis. If compaction changes, compare equivalent masses of soil. Report the uncertainty alongside the change.</p><a href="https://www.iso.org/standard/75431.html">ISO 23400 · Field stocks</a></article>
-    </div>
-    <div class="soil-scale"><h3>Where can we cut the cost?</h3>
-      <p>Farmers can share sampling teams and lab costs. Satellite images can help identify where fields differ. Models trained and checked against local samples can extend that evidence across a larger area. If the estimated gain is smaller than the uncertainty, say “we can’t tell yet”.</p>
-      <p>Compare <a href="https://cer.gov.au/document/understanding-your-soil-carbon-project-simple-method-guide">Australia’s sampling and modelling options</a> with <a href="https://registry.regen.network/methodology/soil-organic-carbon-estimation-in-regenerative-cropping-managed-grassland-ecosystems">Ecometric’s imagery and soil samples</a>. For credits, check the programme’s baseline, additionality and verification rules before making a claim.</p>
-    </div>
-    <nav class="jump" aria-label="Carbon guide"><a href="/regenerative-agriculture/carbon-methods/">43 methods and 4 measurement guides</a><a href="#budget">Cost calculator</a><a href="#markets">24 market routes</a><a href="#offsets">Offsets and claims</a></nav>
-  </div>
-</section>
-
-<!-- 16 MEASURES -->
-<section id="budget" class="soft"><div class="wrap">
-<div class="eyebrow">The cost of evidence</div>
-<h2>What will it take to measure one farm?</h2>
-<p class="lede">Start with a sampling plan. Ten cores can become one composite sample, while one core split into three depth layers may need three tests. Combining samples can hide variation. Only pool them when the method allows it.</p>
-<div class="soil-grid">
-<article><h3>£8 or £22.66</h3><p>Two UK lab prices for one dry-combustion organic carbon test, excluding VAT. January 2020 figures, before fieldwork.</p><a href="https://www.gov.wales/sites/default/files/publications/2021-04/review-best-practice-soil-organic-carbon-monitoring.pdf#page=34">Welsh Government review</a></article>
-<article><h3>£65–£85</h3><p>A UK policy brief’s estimate for professional sampling and analysis including bulk density. At 40 samples that’s £2,600–£3,400 per round. This already includes testing.</p><a href="https://eprints.whiterose.ac.uk/id/eprint/201086/1/PolicyBrief-Brief11_Unlocking-private-investment-soil-carbon.pdf#page=3">UK policy brief · 2023</a></article>
-<article><h3>Who checks the checker?</h3><p>Ask for the verifier’s name, the scope of their accreditation, who hired and paid them, their conflict review and the registry decision. Lab accreditation covers specific tests. It does not certify the tonnes claimed.</p><a href="https://verra.org/validation-verification/">Example from Verra</a></article>
-</div>
-<div id="plan"><h3>Build a fieldwork budget</h3>
-<p>Illustrative inputs in pounds. Replace them with local quotes. These are editable assumptions, with no implied sampling minimum. The total adds lab fees, on-site person-hours and any other costs you enter. The person-hour line does not include the lab.</p>
-<div id="inputs"></div><output id="estimate" aria-live="polite"></output>
-<p id="breakdown"></p><small>Count the baseline as one round. Field hours cover site work only. Add travel, models, registry and audit charges in pounds under other costs. Exclude any amounts already in a bundled quote. No VAT, inflation or credit revenue is assumed.</small></div>
-</div></section>
-<section id="markets"><div class="wrap"><div class="eyebrow">Carbon markets</div><h2>What exactly is the buyer buying?</h2>
-<p class="lede">An allowance gives a regulated participant permission to emit under a cap. A project credit represents a quantified reduction or removal relative to a baseline. A futures contract sets terms for later delivery. Each answers a different need.</p>
-<div class="soil-grid">
-<article><h3>A legal obligation</h3><p>A regulated business needs eligible units for a specific scheme and period. A farm credit can only count if that scheme accepts the method, project and vintage.</p><a href="https://www.ecology.wa.gov/air-climate/climate-commitment-act/cap-and-invest/auctions-and-market">Washington’s market rules</a></article>
-<article><h3>A future supply</h3><p>A buyer can agree today to purchase future removals. A signed contract can help a producer finance equipment and gives the buyer access to future supply. The buyer also takes delivery risk.</p><a href="https://frontierclimate.com/writing/offtake-agreement-template">Frontier’s contract example</a></article>
-<article><h3>A more reliable harvest</h3><p>A flour mill might help its suppliers pay for cover crops to reduce erosion and protect supply. It can fund the practice even when no one can yet prove a tonne of carbon was stored.</p><a href="https://www.soilcapital.com/news/everything-about-soil-capitals-carbon-certificates">Supply chain example</a></article>
-</div>
-<h3>24 places to trade, source or finance carbon units</h3>
-<p class="lede">These include exchanges, auctions, brokers’ services and purchasing programmes. Several serve the same market. A listing here gives no assurance that a particular soil credit can be sold there.</p>
-<div id="marketbar"><label>Show <select id="kind"><option>All routes</option><option>Voluntary</option><option>Compliance</option><option>Credit market</option><option>Mixed</option></select></label><span id="total" aria-live="polite"></span></div>
-<div id="venues"><article data-type="Voluntary"><a target="_blank" rel="noopener" href="https://www.xpansiv.com/trading-platforms/cbl">Xpansiv CBL</a><span>Voluntary · Spot exchange</span><div>Standardised contracts and project-specific credits. Check the delivery basket.</div></article>
-<article data-type="Voluntary"><a target="_blank" rel="noopener" href="https://acx.net/about-us/">ACX</a><span>Voluntary · Exchange</span><div>Check the specific contract, registry and eligible vintages.</div></article>
-<article data-type="Voluntary"><a target="_blank" rel="noopener" href="https://climateimpactx.com/traders-intermediaries/cix-exchange/">Climate Impact X</a><span>Voluntary · Trading platform</span><div>Marketplace, auctions and exchange trading under the CIX platform.</div></article>
-<article data-type="Voluntary"><a target="_blank" rel="noopener" href="https://bcx.bursamalaysia.com/index.php?rp=bcx_contract_specifications#page=3">Bursa Carbon Exchange</a><span>Voluntary · Exchange</span><div>Read the voluntary contract specifications for accepted units.</div></article>
-<article data-type="Voluntary"><a target="_blank" rel="noopener" href="https://ctxglobal.com/about/">Carbon Trade Exchange</a><span>Voluntary · Spot exchange</span><div>Check which connected registry holds the underlying credit.</div></article>
-<article data-type="Voluntary"><a target="_blank" rel="noopener" href="https://www.carbonmark.com/">Carbonmark</a><span>Voluntary · Marketplace</span><div>Inspect the project, serial lineage and retirement record.</div></article>
-<article data-type="Voluntary"><a target="_blank" rel="noopener" href="https://www.climatetrade.com/en/individuals/">ClimateTrade</a><span>Voluntary · Marketplace</span><div>Project selection and offset purchases. Confirm the beneficiary.</div></article>
-<article data-type="Voluntary"><a target="_blank" rel="noopener" href="https://www.patch.io/purchase">Patch</a><span>Voluntary · Procurement</span><div>Compare origin, delivery terms and evidence of retirement.</div></article>
-<article data-type="Voluntary"><a target="_blank" rel="noopener" href="https://watershed.com/en-GB/platform/marketplace">Watershed Marketplace</a><span>Voluntary · Procurement</span><div>Separately identify removals, clean power and fuel instruments.</div></article>
-<article data-type="Voluntary"><a target="_blank" rel="noopener" href="https://carbonfuture.earth/buyers">Carbonfuture</a><span>Voluntary · Procurement</span><div>Durable removal purchases. Check storage and delivery milestones.</div></article>
-<article data-type="Voluntary"><a target="_blank" rel="noopener" href="https://carbonplace.com/">Carbonplace</a><span>Voluntary · Trading infrastructure</span><div>Bank-backed transaction and credit management platform.</div></article>
-<article data-type="Voluntary"><a target="_blank" rel="noopener" href="https://abatable.com/platform">Abatable</a><span>Voluntary · Procurement</span><div>Sourcing and portfolio management. Confirm seller and transaction costs.</div></article>
-<article data-type="Voluntary"><a target="_blank" rel="noopener" href="https://www.climatepartner.com/en/solutions/contribution/carbon-credits">ClimatePartner</a><span>Voluntary · Project portfolio</span><div>A provider’s selection of projects with accompanying services.</div></article>
-<article data-type="Voluntary"><a target="_blank" rel="noopener" href="https://frontierclimate.com/writing/offtake-agreement-template">Frontier</a><span>Voluntary · Advance purchase</span><div>A buyers’ commitment with forward contracts. Delivery may be years away.</div></article>
-<article data-type="Credit market"><a target="_blank" rel="noopener" href="https://www.jpx.co.jp/english/equities/carbon-credit/index.html">Tokyo Stock Exchange</a><span>Credit market · Exchange</span><div>J-Credits. Check how the intended buyer may use the selected category.</div></article>
-<article data-type="Credit market"><a target="_blank" rel="noopener" href="https://www.asx.com.au/content/dam/asx/participants/derivatives-market/ird/asx24-contract-specifications.pdf#page=41">ASX</a><span>Credit market · Futures</span><div>Australian Carbon Credit Unit futures. A position alone retires no units.</div></article>
-<article data-type="Mixed"><a target="_blank" rel="noopener" href="https://www.idxcarbon.co.id/frequently-asked-questions">IDXCarbon</a><span>Mixed · Exchange</span><div>Indonesia lists both PTBAE-PU allowances and SPE-GRK offsets.</div></article>
-<article data-type="Compliance"><a target="_blank" rel="noopener" href="https://www.eex.com/en/markets/environmentals">European Energy Exchange</a><span>Compliance · Auction and trading</span><div>EU ETS allowances in primary and secondary markets.</div></article>
-<article data-type="Compliance"><a target="_blank" rel="noopener" href="https://www.ice.com/products/197/EUA-Futures">ICE Endex</a><span>Compliance · Futures</span><div>EU allowance futures with physical delivery. This shares the EU ETS with EEX.</div></article>
-<article data-type="Compliance"><a target="_blank" rel="noopener" href="https://www.rggi.org/auctions/upcoming-auctions">RGGI</a><span>Compliance · Auction</span><div>CO₂ allowances for participating US power-sector programmes.</div></article>
-<article data-type="Compliance"><a target="_blank" rel="noopener" href="https://ww2.arb.ca.gov/sites/default/files/cap-and-trade/auction/auction_requirements.pdf#page=8">California and Québec</a><span>Compliance · Joint auction</span><div>Linked allowance auction with registration and participation rules.</div></article>
-<article data-type="Compliance"><a target="_blank" rel="noopener" href="https://www.ecology.wa.gov/air-climate/climate-commitment-act/cap-and-invest/auctions-and-market">Washington State</a><span>Compliance · Auction</span><div>Cap-and-Invest allowances. Offset eligibility is a separate question.</div></article>
-<article data-type="Compliance"><a target="_blank" rel="noopener" href="https://www.etsauctions.govt.nz/">New Zealand ETS</a><span>Compliance · Auction</span><div>Government auctions for New Zealand Units, subject to auction rules.</div></article>
-<article data-type="Compliance"><a target="_blank" rel="noopener" href="https://global.krx.co.kr/contents/GLB/01/0107/0107010000/20170630_eng_brochure.pdf#page=25">Korea Exchange</a><span>Compliance · Exchange</span><div>Korean allowances. Check current trading eligibility and compliance vintage.</div></article></div></div></section>
-<section id="offsets" class="soft"><div class="wrap"><div class="eyebrow">Offsets and claims</div><h2>If a company emits 100 tonnes and retires 10, what changed?</h2>
-<p class="lede">Its gross emissions are still 100 tonnes of CO₂ equivalent. It can report the 10 credits it retired separately. Whether they compensate for 10 tonnes depends on what happened at the project and which claims rules apply.</p>
-<div class="soil-grid">
-<article><h3>Would it have happened anyway?</h3><p>Ask what the farmer would have done without the payment. A comparison with last year alone cannot separate the effect of finance from weather, prices or an existing trend.</p></article>
-<article><h3>Will it last?</h3><p>Ploughing, drought or a change of ownership can undo a soil gain. Ask who monitors the site, for how long and who replaces lost carbon. Check whether production shifted emissions elsewhere.</p></article>
-<article><h3>Who gets the claim?</h3><p>Trace serial numbers to the registry retirement, vintage and beneficiary. Check who owns the environmental benefit before a farmer, food brand and outside buyer all claim the same tonne.</p></article>
-</div>
-<div class="soil-scale"><h3>Our test for a voluntary purchase</h3><p>Would the buyer still pay if it could never put “carbon neutral” on the packaging? Look for a reason in the contract. It might fund new capacity, help suppliers adapt or pay for long-term monitoring. Then ask what the buyer has cut in its own operations.</p><p>For a contribution, say what you funded. For an offset, identify the emissions, show retirement and substantiate the compensation claim. A promise of future delivery cannot settle today’s emissions.</p><a href="https://vcmintegrity.org/vcmi-claims-code-of-practice/">VCMI guidance on voluntary claims</a></div>
-</div></section>
-<script>
-(()=>{
-const el=id=>document.getElementById(id),defs=[['Hectares',100],['Cores per round',80],['Tests per round',40],['Lab £ per test',20],['Field hours per round',16],['Cost £ per person-hour',30],['Rounds incl. baseline',2],['Other costs · total £',0]];
-el('inputs').innerHTML=defs.map(([name,n],i)=>'<label>'+name+'<input type="number" min="'+([0,6].includes(i)?(i===0?0.01:1):0)+'" step="'+([1,2,6].includes(i)?1:'any')+'" required value="'+n+'"></label>').join('');
-const gbp=n=>n.toLocaleString('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:2});
-function calc(){
-const fields=Array.from(el('inputs').querySelectorAll('input'));
-if(fields.some(f=>!f.checkValidity())){el('estimate').textContent='Check the quantities. Area and rounds must be positive. Enter whole numbers for cores, tests and rounds.';el('breakdown').textContent='';return}
-const [ha,cores,tests,lab,hours,pay,rounds,extra]=fields.map(f=>Number(f.value)),a=tests*lab*rounds,b=hours*pay*rounds,sum=a+b+extra;
-el('estimate').textContent=gbp(sum)+' total · '+gbp(sum/ha)+' per hectare';
-el('breakdown').textContent=(cores*rounds)+' cores · '+(tests*rounds)+' tests · '+(hours*rounds)+' person-hours across all rounds. Lab '+gbp(a)+' + fieldwork '+gbp(b)+' + other '+gbp(extra)+'.'}
-el('inputs').oninput=calc;calc();
-function filterVenues(){let n=0;for(const row of el('venues').children){row.hidden=el('kind').value!=='All routes'&&row.dataset.type!==el('kind').value;if(!row.hidden)n++}el('total').textContent=n+' routes'}
-el('kind').onchange=filterVenues;filterVenues()
-})();
-</script>
 
 <section id="measures">
   <div class="wrap">
@@ -461,6 +344,21 @@ el('kind').onchange=filterVenues;filterVenues()
       <summary>A note on categories</summary>
       <p>One change can have several effects. A cover crop can protect topsoil, keep sediment out of rivers and change soil carbon. Check for overlap before adding up the benefits.</p>
     </details>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="soft" id="why">
+  <div class="wrap">
+    <div class="eyebrow rv">Why we're doing this</div>
+    <div class="mission">
+      <blockquote class="rv">We want everyone to do a better, <span>“good enough”</span> job of looking after the soil.</blockquote>
+      <div class="rv">
+        <p>A farmer deciding whether to keep a cover crop can learn a lot by comparing two strips of the same field after heavy rain. Where did water soak in? Where did soil wash away?</p>
+        <p>We want that kind of learning to be affordable everywhere. If only the wealthiest farms can afford to measure progress, we miss most of the people who could make a difference.</p>
+        <p>Match the evidence to the decision. A field comparison can guide next season’s planting. A claim that a farm stored a tonne of carbon needs measurements that can distinguish a real gain from natural variation.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -532,6 +430,60 @@ el('kind').onchange=filterVenues;filterVenues()
   </div>
 </div>
 
+<section id="soil-carbon">
+  <div class="wrap">
+    <div class="soil-intro">
+      <div>
+        <div class="eyebrow">Soil carbon · Field guide</div>
+        <h2>What does 2% carbon mean?</h2>
+        <p class="lede">It means 100 grams of dry, fine soil contain 2 grams of organic carbon. To find out how much a hectare holds, we also need to know how much soil is there.</p>
+        <p class="lede">Take a stone-free hectare with a dry bulk density of 1.3 tonnes per cubic metre. The top 30 cm weighs 3,900 tonnes. At 2%, that’s <strong>78 tonnes of carbon</strong>. The same stock is about 286 tonnes of carbon dioxide, because each tonne of carbon is 44/12 tonnes of CO₂. That is what is in the soil today. One test cannot say how much the farm added.</p>
+      </div>
+      <svg id="soil-art" viewBox="0 0 540 300" role="img" aria-label="Farm landscape cut away to reveal roots and layers of soil"></svg>
+    </div>
+    <div class="soil-grid">
+      <article><h3>Sample the field</h3><p>Soil varies even across a single field. Map differences in slope, soil type and past management. Take representative cores across those areas and record locations, depths and dates.</p><a href="https://cer.gov.au/document/soil-sampling-pocket-guide-sampling-technicians">Sampling pocket guide</a></article>
+      <article><h3>Test the samples</h3><p>Ask the lab for organic carbon on a dry mass basis. Dry combustion measures carbon released by heating the sample. In chalky soils, account for inorganic carbon in carbonates.</p><a href="https://www.iso.org/standard/18782.html">ISO 10694 · Lab method</a></article>
+      <article><h3>Compare over time</h3><p>Measure bulk density and allow for stones. Repeat the survey on a consistent basis. If compaction changes, compare equivalent masses of soil. Report the uncertainty alongside the change.</p><a href="https://www.iso.org/standard/75431.html">ISO 23400 · Field stocks</a></article>
+    </div>
+    <div class="soil-scale"><h3>Where can we cut the cost?</h3>
+      <p>Farmers can share sampling teams and lab costs. Satellite images can help identify where fields differ. Models trained and checked against local samples can extend that evidence across a larger area. If the estimated gain is smaller than the uncertainty, say “we can’t tell yet”.</p>
+      <p>Compare <a href="https://cer.gov.au/document/understanding-your-soil-carbon-project-simple-method-guide">Australia’s sampling and modelling options</a> with <a href="https://registry.regen.network/methodology/soil-organic-carbon-estimation-in-regenerative-cropping-managed-grassland-ecosystems">Ecometric’s imagery and soil samples</a>. For credits, check the programme’s baseline, additionality and verification rules before making a claim.</p>
+    </div>
+    <nav class="jump" aria-label="Carbon guide"><a href="#budget">Cost calculator</a><a href="/regenerative-agriculture/carbon-methods/">43 methods and 4 measurement guides</a><a href="/regenerative-agriculture/carbon-markets/">Carbon marketplace</a></nav>
+  </div>
+</section>
+
+<!-- 16 MEASURES -->
+<section id="budget" class="soft"><div class="wrap">
+<div class="eyebrow">The cost of evidence</div>
+<h2>What will it take to measure one farm?</h2>
+<p class="lede">Start with a sampling plan. Ten cores can become one composite sample, while one core split into three depth layers may need three tests. Combining samples can hide variation. Only pool them when the method allows it.</p>
+<div class="soil-grid">
+<article><h3>£8 or £22.66</h3><p>Two UK lab prices for one dry-combustion organic carbon test, excluding VAT. January 2020 figures, before fieldwork.</p><a href="https://www.gov.wales/sites/default/files/publications/2021-04/review-best-practice-soil-organic-carbon-monitoring.pdf#page=34">Welsh Government review</a></article>
+<article><h3>£65–£85</h3><p>A UK policy brief’s estimate for professional sampling and analysis including bulk density. At 40 samples that’s £2,600–£3,400 per round. This already includes testing.</p><a href="https://eprints.whiterose.ac.uk/id/eprint/201086/1/PolicyBrief-Brief11_Unlocking-private-investment-soil-carbon.pdf#page=3">UK policy brief · 2023</a></article>
+<article><h3>Who checks the checker?</h3><p>Ask for the verifier’s name, the scope of their accreditation, who hired and paid them, their conflict review and the registry decision. Lab accreditation covers specific tests. It does not certify the tonnes claimed.</p><a href="https://verra.org/validation-verification/">Example from Verra</a></article>
+</div>
+<div id="plan"><h3>Build a fieldwork budget</h3>
+<p>Illustrative inputs in pounds. Replace them with local quotes. These are editable assumptions, with no implied sampling minimum. The total adds lab fees, on-site person-hours and any other costs you enter. The person-hour line does not include the lab.</p>
+<div id="inputs"></div><output id="estimate" aria-live="polite"></output>
+<p id="breakdown"></p><small>Count the baseline as one round. Field hours cover site work only. Add travel, models, registry and audit charges in pounds under other costs. Exclude any amounts already in a bundled quote. No VAT, inflation or credit revenue is assumed.</small></div>
+</div></section>
+<script>
+(()=>{
+const el=id=>document.getElementById(id),defs=[['Hectares',100],['Cores per round',80],['Tests per round',40],['Lab £ per test',20],['Field hours per round',16],['Cost £ per person-hour',30],['Rounds incl. baseline',2],['Other costs · total £',0]];
+el('inputs').innerHTML=defs.map(([name,n],i)=>'<label>'+name+'<input type="number" min="'+([0,6].includes(i)?(i===0?0.01:1):0)+'" step="'+([1,2,6].includes(i)?1:'any')+'" required value="'+n+'"></label>').join('');
+const gbp=n=>n.toLocaleString('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:2});
+function calc(){
+const fields=Array.from(el('inputs').querySelectorAll('input'));
+if(fields.some(f=>!f.checkValidity())){el('estimate').textContent='Check the quantities. Area and rounds must be positive. Enter whole numbers for cores, tests and rounds.';el('breakdown').textContent='';return}
+const [ha,cores,tests,lab,hours,pay,rounds,extra]=fields.map(f=>Number(f.value)),a=tests*lab*rounds,b=hours*pay*rounds,sum=a+b+extra;
+el('estimate').textContent=gbp(sum)+' total · '+gbp(sum/ha)+' per hectare';
+el('breakdown').textContent=(cores*rounds)+' cores · '+(tests*rounds)+' tests · '+(hours*rounds)+' person-hours across all rounds. Lab '+gbp(a)+' + fieldwork '+gbp(b)+' + other '+gbp(extra)+'.'}
+el('inputs').oninput=calc;calc();
+})();
+</script>
+
 <!-- SOURCES -->
 <div class="wrap sources" id="sources">
   <div class="eyebrow">Sources</div>
@@ -578,6 +530,7 @@ el('kind').onchange=filterVenues;filterVenues()
           <li><a href="https://demo.basex.com/templates/">Data templates</a></li>
           <li><a href="/regenerative-agriculture/">Regenerative agriculture</a></li>
           <li><a href="/regenerative-agriculture/carbon-methods/">Carbon methods</a></li>
+          <li><a href="/regenerative-agriculture/carbon-markets/">Carbon marketplace</a></li>
           <li><a href="../whitepaper.pdf">Whitepaper</a></li>
         </ul>
       </div>
