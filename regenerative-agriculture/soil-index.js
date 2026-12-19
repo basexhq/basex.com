@@ -1075,37 +1075,13 @@ $('list').innerHTML=shown.map(([p,n,g,c,s,m,d,u])=>`<details id="entry-${records
 $('reset').onclick=()=>{fields.forEach(f=>f.value='');$('q').value='';current=0;render();$('tabs').scrollLeft=0;$('tabs').scrollIntoView()}
 $('about').onclick=()=>$('guide').showModal();$('close').onclick=()=>$('guide').close()
 $('csv').onclick=()=>{let a=document.createElement('a');a.download='soil-carbon-index.csv';a.href=URL.createObjectURL(new Blob(['\ufeff', [['Programme','Method','Geography','Category','Status or type','Approach','Scope','Source',...labels,'Additional sources'],...shown.map(r=>{const a=analysisRows[records.indexOf(r)];return [...r,...a.slice(0,7),a[7].join(' | ')]})].map(r=>r.map(x=>'"'+x.replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};render()
-const panel=document.getElementById('standards');
 function showIndex(){
  const id=location.hash.slice(1)
- if(id==='standards') panel.open=true
  if(!/^entry-[0-9]+$/.test(id))return
- panel.open=true
  if(!$(id)){fields.forEach(f=>f.value='');$('q').value='';current=0;render()}
  if($(id)){$(id).open=true;requestAnimationFrame(()=>$(id).scrollIntoView({block:'start'}))}
 }
 showIndex()
 window.addEventListener('hashchange',showIndex)
-let seed=47,rand=()=>((seed=seed*16807%2147483647)/2147483647),svg='<defs><clipPath id="hill"><path d="M6 150 Q75 45 206 65 T399 55 Q498 33 534 138 L534 252 Q421 309 252 278 T6 236Z"/></clipPath></defs><circle cx="357" cy="70" r="52" fill="#f6bd52"/><g clip-path="url(#hill)">'
-function path(d,f,s='none',w=1){svg+='<path d="'+d+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'"/>'}
-function dot(x,y,r,c){svg+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
-path('M0 10H540V300H0Z','#adc79c')
-path('M0 99Q153 26 327 106T540 82V300H0Z','#659366')
-path('M0 159Q240 57 540 89V300H0Z','#32694e')
-for(let i=0;i<24;i++)path('M'+(210+14*i)+' 79 q-80 25 -120 91','none','#89a959',3)
-path('M0 104Q140 50 383 156L540 179V300H0Z','#c4cf69')
-for(let i=0;i<24;i++)path('M'+(i*12)+' 94q-63 24 -80 65','none','#839c47',2)
-path('M0 137 Q120 104 245 137T540 120V320H0Z','#194936')
-path('M0 150 Q120 117 245 150T540 133V320H0Z','#503327')
-path('M0 194 Q70 162 217 195T540 178V320H0Z','#955333')
-path('M0 228 Q95 197 235 233T540 210V320H0Z','#cb8652')
-path('M0 259 Q95 224 235 258T540 239V320H0Z','#e8b679')
-for(let i=0;i<1650;i++)dot(rand()*540,145+145*rand(),.2+rand()*1.35,rand()>.53?'#ffdd9b55':'#3b261c44')
-function root(x,y,h,w,dx){for(let i=0;i<7;i++){let a=x+dx+rand()*6-3,b=y+h/7;path('M'+x+' '+y+'L'+a+' '+b,'none','#f5d5a1',w*(1-i/8));if(w>.7&&rand()>.36)root(a,b,h*.34,w*.46,(rand()-.5)*7);x=a;y=b}}
-for(let i=0;i<34;i++){let x=10+rand()*520;root(x,151-16*Math.sin(x/83),28+rand()*84,1+rand()*1.6,rand()*6-3)}
-svg+='</g>'
-for(let x=10;x<532;x+=2){let y=138-16*Math.sin(x/83);path('M'+x+' '+y+'l'+(rand()*10-6)+' '+(-3-rand()*17)+'l4 19Z',rand()>.5?'#204f38':'#57783f')}
-for(let [x,y,h] of [[113,99,41],[149,100,63],[178,101,32],[441,91,34],[462,90,43]]){path('M'+x+' '+y+'v-'+h,'none','#392f24',3);for(let i=0;i<100;i++){let a=rand()*6.28,b=Math.sqrt(rand());dot(x+Math.sin(a)*b*h*.33,y-h*.75+Math.cos(a)*b*h*.54,3,rand()>.7?'#396d43':'#1d5038')}}
-document.getElementById('soil-art').innerHTML=svg
 
 })();

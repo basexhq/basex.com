@@ -6,6 +6,14 @@
 <title>Regenerative agriculture and soil carbon | BaseX</title>
 <meta name="description" content="Explore 16 benefits of regenerative agriculture, learn how to measure soil organic carbon and compare protocols for farms of all sizes.">
 <link rel="canonical" href="https://basex.com/regenerative-agriculture/">
+<script>
+(function(){
+  var id=location.hash.slice(1);
+  if(id==='standards'||/^entry-[0-9]+$/.test(id)){
+    location.replace('/regenerative-agriculture/carbon-methods/'+location.search+(id==='standards'?'':location.hash));
+  }
+})();
+</script>
 <link rel="icon" href="../favicon.ico">
 
 <meta property="og:type" content="article">
@@ -244,9 +252,6 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);margin-top:clamp(72p
 #soil-carbon h3{font-size:21px;letter-spacing:-.025em}
 #soil-carbon p{margin:10px 0;color:var(--ink-2)}
 .soil-scale{max-width:830px}
-#standards{margin-top:30px;scroll-margin-top:85px}
-#standards>summary{cursor:pointer;padding:18px 22px;background:var(--blue-tint);color:var(--blue-deep);border-radius:10px;font-weight:700;font-size:18px}
-#standards[open]>summary{margin-bottom:18px}
 #soil-carbon+#measures{padding-top:12px}
 @media(max-width:780px){.soil-intro,.soil-grid{grid-template-columns:1fr;gap:20px}#soil-art{max-width:410px;margin:auto}}
 #plan{background:white;padding:clamp(18px,4vw,42px);border:1px solid var(--line);border-radius:16px}
@@ -274,7 +279,7 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);margin-top:clamp(72p
       <a href="#measures">16 measures</a>
       <a href="#markets">Markets</a>
       <a href="#offsets">Offsets</a>
-      <a href="#soil-carbon">Soil carbon</a>
+      <a href="/regenerative-agriculture/carbon-methods/">Methods</a>
       <a class="btn btn-primary" href="https://demo.basex.com/">Live demo</a>
     </nav>
   </div>
@@ -293,7 +298,7 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);margin-top:clamp(72p
       <div class="cta-row">
         <a class="btn btn-primary" href="#measures">See the 16 measures ↓</a>
         <a class="btn btn-ghost" href="#soil-carbon">Measure soil carbon</a>
-      </div><nav class="jump" aria-label="Quick links"><a href="#standards">Standards directory</a><a href="#budget">Cost calculator</a><a href="#markets">Carbon markets</a></nav>
+      </div><nav class="jump" aria-label="Quick links"><a href="/regenerative-agriculture/carbon-methods/">Carbon methods</a><a href="#budget">Cost calculator</a><a href="#markets">Carbon markets</a></nav>
     </div>
     <div class="fig">
       <div class="infographic">
@@ -339,14 +344,7 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);margin-top:clamp(72p
       <p>Farmers can share sampling teams and lab costs. Satellite images can help identify where fields differ. Models trained and checked against local samples can extend that evidence across a larger area. If the estimated gain is smaller than the uncertainty, say “we can’t tell yet”.</p>
       <p>Compare <a href="https://cer.gov.au/document/understanding-your-soil-carbon-project-simple-method-guide">Australia’s sampling and modelling options</a> with <a href="https://registry.regen.network/methodology/soil-organic-carbon-estimation-in-regenerative-cropping-managed-grassland-ecosystems">Ecometric’s imagery and soil samples</a>. For credits, check the programme’s baseline, additionality and verification rules before making a claim.</p>
     </div>
-    <nav class="jump" aria-label="Carbon guide"><a href="#budget">Cost calculator</a><a href="#markets">24 market routes</a><a href="#offsets">Offsets and claims</a></nav>
-    <details id="standards">
-      <summary>Compare 43 entries and 4 measurement guides</summary>
-      <p>Open a row to see who does the work, who checks it, how often it happens and which costs are known. Select Measurement for the four technical guides. The CSV includes each assessment and its sources.</p>
-      <p>These are practical summaries and questions for suppliers. A suggested role is not a formal authorisation. Where the sources give no fixed fee, sample count or approved lab, request the current project plan and a written quote. Programme fees exclude fieldwork unless stated. Historical and proposed methods are included for comparison.</p>
-      <div id="soil-index"></div>
-    </details>
-    <script defer src="soil-index.js"></script>
+    <nav class="jump" aria-label="Carbon guide"><a href="/regenerative-agriculture/carbon-methods/">43 methods and 4 measurement guides</a><a href="#budget">Cost calculator</a><a href="#markets">24 market routes</a><a href="#offsets">Offsets and claims</a></nav>
   </div>
 </section>
 
@@ -579,6 +577,7 @@ el('kind').onchange=filterVenues;filterVenues()
           <li><a href="https://demo.basex.com/">Live demo</a></li>
           <li><a href="https://demo.basex.com/templates/">Data templates</a></li>
           <li><a href="/regenerative-agriculture/">Regenerative agriculture</a></li>
+          <li><a href="/regenerative-agriculture/carbon-methods/">Carbon methods</a></li>
           <li><a href="../whitepaper.pdf">Whitepaper</a></li>
         </ul>
       </div>
@@ -635,6 +634,35 @@ el('kind').onchange=filterVenues;filterVenues()
   });
   lb.addEventListener('click',close);
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('open'))close()});
+})();
+</script>
+<script>
+(function(){
+  var art=document.getElementById('soil-art');
+  if(!art)return;
+  var seed=47,rand=function(){return (seed=seed*16807%2147483647)/2147483647};
+  var svg='<defs><clipPath id="hill"><path d="M6 150 Q75 45 206 65 T399 55 Q498 33 534 138 L534 252 Q421 309 252 278 T6 236Z"/></clipPath></defs><circle cx="357" cy="70" r="52" fill="#f6bd52"/><g clip-path="url(#hill)">';
+  function path(d,f,s,w){svg+='<path d="'+d+'" fill="'+f+'" stroke="'+(s||'none')+'" stroke-width="'+(w||1)+'"/>'}
+  function dot(x,y,r,c){svg+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+  path('M0 10H540V300H0Z','#adc79c');
+  path('M0 99Q153 26 327 106T540 82V300H0Z','#659366');
+  path('M0 159Q240 57 540 89V300H0Z','#32694e');
+  for(var i=0;i<24;i++)path('M'+(210+14*i)+' 79 q-80 25 -120 91','none','#89a959',3);
+  path('M0 104Q140 50 383 156L540 179V300H0Z','#c4cf69');
+  for(i=0;i<24;i++)path('M'+(i*12)+' 94q-63 24 -80 65','none','#839c47',2);
+  path('M0 137 Q120 104 245 137T540 120V320H0Z','#194936');
+  path('M0 150 Q120 117 245 150T540 133V320H0Z','#503327');
+  path('M0 194 Q70 162 217 195T540 178V320H0Z','#955333');
+  path('M0 228 Q95 197 235 233T540 210V320H0Z','#cb8652');
+  path('M0 259 Q95 224 235 258T540 239V320H0Z','#e8b679');
+  for(i=0;i<1650;i++)dot(rand()*540,145+145*rand(),.2+rand()*1.35,rand()>.53?'#ffdd9b55':'#3b261c44');
+  function root(x,y,h,w,dx){for(var n=0;n<7;n++){var a=x+dx+rand()*6-3,b=y+h/7;path('M'+x+' '+y+'L'+a+' '+b,'none','#f5d5a1',w*(1-n/8));if(w>.7&&rand()>.36)root(a,b,h*.34,w*.46,(rand()-.5)*7);x=a;y=b}}
+  for(i=0;i<34;i++){var x=10+rand()*520;root(x,151-16*Math.sin(x/83),28+rand()*84,1+rand()*1.6,rand()*6-3)}
+  svg+='</g>';
+  for(x=10;x<532;x+=2){var y=138-16*Math.sin(x/83);path('M'+x+' '+y+'l'+(rand()*10-6)+' '+(-3-rand()*17)+'l4 19Z',rand()>.5?'#204f38':'#57783f')}
+  var trees=[[113,99,41],[149,100,63],[178,101,32],[441,91,34],[462,90,43]];
+  for(i=0;i<trees.length;i++){var t=trees[i];path('M'+t[0]+' '+t[1]+'v-'+t[2],'none','#392f24',3);for(var k=0;k<100;k++){var a=rand()*6.28,b=Math.sqrt(rand());dot(t[0]+Math.sin(a)*b*t[2]*.33,t[1]-t[2]*.75+Math.cos(a)*b*t[2]*.54,3,rand()>.7?'#396d43':'#1d5038')}}
+  art.innerHTML=svg;
 })();
 </script>
 </body>
